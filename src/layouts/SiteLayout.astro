@@ -1,0 +1,46 @@
+---
+import "../styles/site.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+  </head>
+  <body class="site-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="page-frame">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Paweł, home">P<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/#projects">Projects</a>
+          <a href="/#writing">Writing</a>
+          <a href="/#about">About</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="site-footer" id="contact">
+        <p>Built with care, kept intentionally simple.</p>
+        <a href="https://github.com/ReccaFlames" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

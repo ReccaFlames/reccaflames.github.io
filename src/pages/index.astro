@@ -1,205 +1,111 @@
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="Paweł is a senior Java and backend engineer exploring practical uses of AI in software engineering."
-    />
-    <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)" />
-    <title>Paweł | Senior Java &amp; Backend Engineer</title>
-  </head>
-  <body class="site-shell">
-    <a class="skip-link" href="#main">Skip to content</a>
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
 
-    <div class="page-frame">
-      <header class="site-header">
-        <a class="wordmark" href="#top" aria-label="Paweł, home">P<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#projects">Projects</a>
-          <a href="#writing">Writing</a>
-          <a href="#about">About</a>
-        </nav>
-      </header>
-
-      <main id="main">
-        <section class="hero" id="top" aria-labelledby="hero-title">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> Senior Java &amp; backend engineer</p>
-          <h1 id="hero-title">Reliable systems.<br />Thoughtful use of AI.</h1>
-          <p class="hero-copy">
-            I build backend software with production, cloud, and testing in mind. I’m also exploring
-            practical ways to use AI in engineering—and sharing what I learn.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">
-              Explore projects <span aria-hidden="true">↘</span>
-            </a>
-            <a class="button button-secondary" href="#writing">Read the notes</a>
-          </div>
-        </section>
-
-        <section class="content-section" id="projects" aria-labelledby="projects-title">
-          <div class="section-heading">
-            <p class="section-kicker">Selected work</p>
-            <h2 id="projects-title">Projects</h2>
-            <p>
-              Focused case studies are taking shape. Each will explain what works, the engineering
-              choices behind it, and what you can inspect for yourself.
-            </p>
-          </div>
-          <div class="empty-state">
-            <span class="empty-state-mark" aria-hidden="true">+</span>
-            <p>Project write-ups are coming soon.</p>
-          </div>
-        </section>
-
-        <section class="content-section writing-section" id="writing" aria-labelledby="writing-title">
-          <div class="section-heading">
-            <p class="section-kicker">Learning in public</p>
-            <h2 id="writing-title">Engineering notes</h2>
-            <p>
-              Thoughtful notes on learning and applying AI in software engineering—experiments,
-              trade-offs, and what worked or didn’t.
-            </p>
-          </div>
-          <span class="coming-soon">First notes in progress</span>
-        </section>
-
-        <section class="content-section about-section" id="about" aria-labelledby="about-title">
-          <div class="section-heading">
-            <p class="section-kicker">A little context</p>
-            <h2 id="about-title">Grounded in engineering practice</h2>
-          </div>
-          <div class="about-copy">
-            <p>
-              My background is in Java and backend engineering, with experience across cloud,
-              testing, and production systems.
-            </p>
-            <p>
-              I’m interested in where AI can make engineering work more useful, while keeping
-              quality, security, and sound fundamentals in focus.
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer" id="contact">
-        <p>Built with care, kept intentionally simple.</p>
-        <a href="https://github.com/ReccaFlames" target="_blank" rel="noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
-      </footer>
+<SiteLayout
+  title="Paweł | Senior Java & Backend Engineer"
+  description="Paweł is a senior Java and backend engineer exploring practical uses of AI in software engineering."
+>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="eyebrow-rule"></span> Senior Java &amp; backend engineer</p>
+    <h1 id="hero-title">Reliable systems.<br />Thoughtful use of AI.</h1>
+    <p class="hero-copy">
+      I build backend software with production, cloud, and testing in mind. I’m also exploring
+      practical ways to use AI in engineering—and sharing what I learn.
+    </p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#projects">
+        Explore projects <span aria-hidden="true">↘</span>
+      </a>
+      <a class="button button-secondary" href="#writing">Read the notes</a>
     </div>
-  </body>
-</html>
+  </section>
+
+  <section class="content-section" id="projects" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <p class="section-kicker">Selected work</p>
+      <h2 id="projects-title">Projects</h2>
+      <p>
+        A small selection of work, starting with a football data API. Each project focuses on what
+        works and evidence you can inspect.
+      </p>
+    </div>
+    <article class="project-card">
+      <div class="project-meta">
+        <span class="project-category">Football data · API</span>
+        <span class="project-status">Working prototype</span>
+      </div>
+      <h3>Football Results API</h3>
+      <p>
+        A FastAPI and PostgreSQL service for importing and serving football fixtures and results
+        through a documented API. It currently supplies data to a separate workflow.
+      </p>
+      <div class="project-links">
+        <a
+          href="https://github.com/ReccaFlames/football-results-api"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Source code <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://football.whistleprint.dev/docs" target="_blank" rel="noreferrer">
+          API docs <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-section writing-section" id="writing" aria-labelledby="writing-title">
+    <div class="section-heading">
+      <p class="section-kicker">Learning in public</p>
+      <h2 id="writing-title">Engineering notes</h2>
+      <p>
+        Thoughtful notes on learning and applying AI in software engineering—experiments, trade-offs,
+        and what worked or didn’t.
+      </p>
+    </div>
+    <article class="writing-preview">
+      <p class="writing-label">First note</p>
+      <h3>
+        <a href="/writing/piper-voice-training">
+          Training a Piper voice on an M3 Pro
+        </a>
+      </h3>
+      <p>
+        What a long local training run taught me about data preparation, iteration, and speech
+        quality.
+      </p>
+      <a class="writing-link" href="/writing/piper-voice-training">
+        Read the article <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+  </section>
+
+  <section class="content-section about-section" id="about" aria-labelledby="about-title">
+    <div class="section-heading">
+      <p class="section-kicker">A little context</p>
+      <h2 id="about-title">Grounded in engineering practice</h2>
+    </div>
+    <div class="about-copy">
+      <p>
+        My background is in Java and backend engineering, with experience across cloud, testing, and
+        production systems.
+      </p>
+      <p>
+        I’m interested in where AI can make engineering work more useful, while keeping quality,
+        security, and sound fundamentals in focus.
+      </p>
+    </div>
+  </section>
+</SiteLayout>
 
 <style>
-  :global(html) {
-    scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  .site-shell {
-    color-scheme: light;
-    --color-ink: #1d1b19;
-    --color-muted: #67625d;
-    --color-line: #ded9d2;
-    --color-paper: #f7f5f1;
-    --color-card: #ffffff;
-    --color-accent: #b94f3b;
-    --color-accent-soft: #f1e0da;
-    --color-accent-hover: #963c2b;
-    --color-on-accent: #ffffff;
-
-    min-height: 100vh;
-    margin: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family:
-      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 1rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .page-frame {
-    width: min(100% - 3rem, 72rem);
-    margin-inline: auto;
-  }
-
-  .skip-link {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    z-index: 2;
-    transform: translateY(-180%);
-    padding: 0.6rem 0.9rem;
-    border-radius: 0.5rem;
-    background: var(--color-ink);
-    color: white;
-  }
-
-  .skip-link:focus {
-    transform: translateY(0);
-  }
-
-  .site-header {
-    display: flex;
-    min-height: 5.5rem;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .wordmark {
-    color: var(--color-ink);
-    font-size: 1.45rem;
-    font-weight: 750;
-    letter-spacing: -0.08em;
-    text-decoration: none;
-  }
-
-  .wordmark span {
-    color: var(--color-accent);
-  }
-
-  nav {
-    display: flex;
-    gap: clamp(1rem, 4vw, 2.5rem);
-  }
-
-  nav a,
-  .site-footer a {
-    color: var(--color-muted);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 160ms ease;
-  }
-
-  nav a:hover,
-  .site-footer a:hover {
-    color: var(--color-accent);
-  }
-
-  a:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 4px;
-  }
-
   .hero {
-    position: relative;
     display: flex;
     min-height: 34rem;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    overflow: hidden;
     padding-block: 6rem;
   }
 
@@ -323,51 +229,105 @@
     color: var(--color-muted);
   }
 
-  .empty-state {
-    display: flex;
-    min-height: 10rem;
-    align-items: center;
-    gap: 1rem;
+  .project-card,
+  .writing-preview {
+    display: grid;
+    align-content: start;
+    gap: 1.15rem;
     align-self: center;
     padding: 1.5rem;
     border: 1px solid var(--color-line);
     border-left: 3px solid var(--color-accent);
     border-radius: 0.2rem;
     background: var(--color-card);
-    color: var(--color-muted);
   }
 
-  .empty-state p {
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .project-category,
+  .writing-label {
     margin: 0;
-    font-size: 0.95rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .empty-state-mark {
-    display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
-    flex: 0 0 auto;
-    place-items: center;
+  .project-status,
+  .writing-label {
+    color: var(--color-accent);
+  }
+
+  .project-status {
+    padding: 0.25rem 0.55rem;
     border-radius: 0.2rem;
     background: var(--color-accent-soft);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .project-card h3,
+  .writing-preview h3 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+
+  .project-card p,
+  .writing-preview > p:not(.writing-label) {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.94rem;
+  }
+
+  .project-links,
+  .writing-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .project-links a,
+  .writing-link,
+  .writing-preview h3 a {
     color: var(--color-accent);
-    font-size: 1.4rem;
-    line-height: 1;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .project-links a,
+  .writing-link {
+    font-size: 0.84rem;
+  }
+
+  .project-links a:hover,
+  .writing-link:hover,
+  .writing-preview h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .writing-preview h3 a {
+    font-weight: 650;
+  }
+
+  .writing-preview .writing-link {
+    width: fit-content;
   }
 
   .writing-section {
     align-items: center;
-  }
-
-  .coming-soon {
-    justify-self: start;
-    padding: 0.45rem 0.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.2rem;
-    background: var(--color-card);
-    color: var(--color-muted);
-    font-size: 0.82rem;
-    font-weight: 600;
   }
 
   .about-copy {
@@ -375,27 +335,6 @@
     gap: 1rem;
     align-content: center;
     max-width: 34rem;
-  }
-
-  .site-footer {
-    display: flex;
-    min-height: 5rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    border-top: 1px solid var(--color-line);
-  }
-
-  .site-footer p {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 0.82rem;
-  }
-
-  .site-footer a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
   }
 
   @media (max-width: 700px) {
@@ -410,65 +349,16 @@
       padding-block: 3.5rem;
     }
 
-    .empty-state {
-      min-height: 7rem;
+    .project-card,
+    .writing-preview {
+      padding: 1.25rem;
     }
   }
 
   @media (max-width: 480px) {
-    .page-frame {
-      width: min(100% - 2rem, 72rem);
-    }
-
-    .site-header {
-      min-height: 4.5rem;
-    }
-
-    nav {
-      gap: 0.9rem;
-    }
-
-    nav a {
-      font-size: 0.8rem;
-    }
-
     .hero {
       min-height: 29rem;
       padding-block: 4rem;
-    }
-
-    .site-footer {
-      align-items: flex-start;
-      flex-direction: column;
-      justify-content: center;
-      padding-block: 1.25rem;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .site-shell {
-      color-scheme: dark;
-      --color-ink: #f2eee9;
-      --color-muted: #b8afa6;
-      --color-line: #413b36;
-      --color-paper: #171615;
-      --color-card: #211e1c;
-      --color-accent: #f08068;
-      --color-accent-soft: #3b2924;
-      --color-accent-hover: #f59b83;
-      --color-on-accent: #211713;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
     }
   }
 </style>

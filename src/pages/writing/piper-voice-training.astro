@@ -1,0 +1,165 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Training a Piper voice on an M3 Pro | Paweł"
+  description="An honest account of a local Piper voice-training experiment and what I learned from an underwhelming result."
+>
+  <article class="article-page" aria-labelledby="article-title">
+    <a class="article-back" href="/#writing">
+      <span aria-hidden="true">←</span> All notes
+    </a>
+
+    <header class="article-header">
+      <p class="section-kicker">Learning in public</p>
+      <h1 id="article-title">Training a Piper voice on an M3 Pro: what I learned from an underwhelming result</h1>
+      <p class="article-intro">
+        A local TTS experiment, a long training run, and why producing a model is not the same as
+        producing natural-sounding speech.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <p>
+        I wanted to see whether I could train a custom voice with Piper on my own hardware. I used a
+        Mac with an M3 Pro and 36 GB of memory, and prepared a full dataset of audio samples for
+        training.
+      </p>
+      <p>
+        The experiment ran much longer than I expected. I eventually had audio to evaluate, but the
+        result wasn’t convincing: I couldn’t get the voice to sound natural or human-like. The
+        training effort was real; the quality I wanted wasn’t there.
+      </p>
+
+      <h2>More than a training command</h2>
+      <p>
+        The setup involved more than starting a run. Piper needed its training dependencies, a build
+        step for its alignment extension, audio files and metadata, and configuration for the voice.
+        My notes use a 22.05 kHz sample rate, English <code>en-us</code> phonemization, and a batch
+        size of 32.
+      </p>
+      <p>
+        I also had to work through checkpoints, model export, and testing generated WAV audio. Getting
+        through those steps is useful, but it doesn’t guarantee that the voice will sound good.
+      </p>
+
+      <h2>A long run isn’t a quality measure</h2>
+      <p>
+        The biggest disappointment was that a complete dataset and a long training run did not
+        produce the voice I hoped for. I don’t know which factor mattered most. The data,
+        configuration, or training process could have affected the result; I didn’t isolate those
+        variables well enough to say.
+      </p>
+      <p>
+        That’s the main lesson I’m taking away: <strong>training progress and voice quality are
+        different things.</strong> A run can consume a lot of time and produce a usable model file
+        without producing convincing speech.
+      </p>
+
+      <h2>What I’d change next time</h2>
+      <p>
+        If I revisit this, I’d test the process on a smaller sample first and set up a consistent set
+        of phrases to listen to at different checkpoints. I’d also define what “good enough” sounds
+        like before committing to a long run, so I can stop early if the results aren’t improving.
+      </p>
+      <p>
+        This wasn’t a successful voice-training result, but it was a useful experiment. I learned
+        that local TTS training has several stages—data preparation, training, export, and
+        listening—and that success at one stage doesn’t mean success at the next.
+      </p>
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .article-page {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+    padding-block: 3.5rem 6rem;
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article-back:hover {
+    color: var(--color-accent);
+  }
+
+  .article-header {
+    max-width: 48rem;
+    margin: 3.5rem 0;
+  }
+
+  .section-kicker {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .article-header h1 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.6rem, 6.8vw, 5.2rem);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+
+  .article-intro {
+    max-width: 43rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .article-body {
+    max-width: 43rem;
+    margin-inline: auto;
+    font-size: 1.05rem;
+  }
+
+  .article-body p {
+    margin: 0 0 1.4rem;
+  }
+
+  .article-body h2 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+  }
+
+  .article-body code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.2rem;
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+    font-size: 0.9em;
+  }
+
+  .article-body strong {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 700px) {
+    .article-page {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .article-header {
+      margin-block: 2.5rem;
+    }
+  }
+</style>
