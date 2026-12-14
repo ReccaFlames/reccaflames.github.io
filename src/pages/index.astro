@@ -64,21 +64,37 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         and what worked or didn’t.
       </p>
     </div>
-    <article class="writing-preview">
-      <p class="writing-label">First note</p>
-      <h3>
-        <a href="/writing/piper-voice-training">
-          Training a Piper voice on an M3 Pro
+    <div class="writing-list">
+      <article class="writing-preview">
+        <p class="writing-label">Voice training</p>
+        <h3>
+          <a href="/writing/piper-voice-training">
+            Training a Piper voice on an M3 Pro
+          </a>
+        </h3>
+        <p>
+          What a long local training run taught me about data preparation, iteration, and speech
+          quality.
+        </p>
+        <a class="writing-link" href="/writing/piper-voice-training">
+          Read the article <span aria-hidden="true">↗</span>
         </a>
-      </h3>
-      <p>
-        What a long local training run taught me about data preparation, iteration, and speech
-        quality.
-      </p>
-      <a class="writing-link" href="/writing/piper-voice-training">
-        Read the article <span aria-hidden="true">↗</span>
-      </a>
-    </article>
+      </article>
+      <article class="writing-preview">
+        <p class="writing-label">Model fine-tuning</p>
+        <h3>
+          <a href="/writing/lora-sample">
+            Training a model with LoRA: why evaluation matters
+          </a>
+        </h3>
+        <p>
+          A small MLX experiment that made me look past training commands to data splits and evidence.
+        </p>
+        <a class="writing-link" href="/writing/lora-sample">
+          Read the article <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    </div>
   </section>
 
   <section class="content-section about-section" id="about" aria-labelledby="about-title">
@@ -240,6 +256,16 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     border-left: 3px solid var(--color-accent);
     border-radius: 0.2rem;
     background: var(--color-card);
+  }
+
+  .writing-list {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+  }
+
+  .writing-list .writing-preview {
+    align-self: stretch;
   }
 
   .project-meta {

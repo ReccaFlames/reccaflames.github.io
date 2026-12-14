@@ -1,0 +1,196 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Training a model with LoRA: why evaluation matters | Paweł"
+  description="What building a small LoRA fine-tuning project taught me about data splits, evaluation, and the limits of a training artifact."
+>
+  <article class="article-page" aria-labelledby="article-title">
+    <a class="article-back" href="/#writing">
+      <span aria-hidden="true">←</span> All notes
+    </a>
+
+    <header class="article-header">
+      <p class="section-kicker">Learning in public</p>
+      <h1 id="article-title">Training a model with LoRA: why evaluation matters</h1>
+      <p class="article-intro">
+        A small MLX fine-tuning experiment, a dataset split, and the difference between producing an
+        adapter and showing that a model improved.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <p>
+        After trying local voice training, I wanted to explore a different way to adapt an existing
+        model. I created
+        <a href="https://github.com/ReccaFlames/lora-sample" target="_blank" rel="noreferrer">
+          lora-sample
+        </a>
+        as a hands-on experiment with LoRA fine-tuning using MLX. The project documents a training
+        workflow, but looking closely at it also reminded me that a training command is only one
+        part of a useful experiment.
+      </p>
+
+      <h2>What LoRA changes</h2>
+      <p>
+        LoRA adds small trainable low-rank updates to a model while keeping its original weights
+        frozen, instead of updating every parameter during fine-tuning. That can make adaptation
+        more lightweight, but it doesn’t guarantee that the resulting model will perform better.
+        The
+        <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noreferrer">
+          original LoRA paper
+        </a>
+        describes the technique; this repository makes the practical workflow easier to inspect.
+      </p>
+      <p>
+        The
+        <a
+          href="https://github.com/ReccaFlames/lora-sample/blob/3d3f7e578764804a0560cb080154bcb68226b5e6/README.md"
+          target="_blank"
+          rel="noreferrer"
+        >
+          project README
+        </a>
+        walks through training, generation with and without adapters, and fusing an adapter into a
+        model. The
+        <a
+          href="https://github.com/ReccaFlames/lora-sample/blob/3d3f7e578764804a0560cb080154bcb68226b5e6/adapters/adapter_config.json"
+          target="_blank"
+          rel="noreferrer"
+        >
+          adapter configuration
+        </a>
+        records settings such as rank, batch size, and learning rate. Those details make a run
+        inspectable; they are not a measurement of its quality.
+      </p>
+
+      <h2>Data preparation is part of the experiment</h2>
+      <p>
+        The data-preparation script turns symptom descriptions and diagnoses into text examples,
+        then shuffles and splits them into training, validation, and test files. The committed
+        splits contain 3,333 training examples, 834 validation examples, and 833 test examples.
+        However, the script does not fix the shuffle seed, so preparing the data again can produce
+        different partitions.
+      </p>
+      <p>
+        I also found exact duplicate examples across the committed splits. That means the test set
+        is not fully independent of the training data, which would weaken any evaluation based on
+        it. Before treating a score as meaningful, I’d remove duplicates before splitting and make
+        the split reproducible.
+      </p>
+
+      <h2>A learning experiment, not a medical tool</h2>
+      <p>
+        The examples map symptoms to diagnoses, so it’s especially important to be clear about
+        what this project does—and doesn’t—show. The repository contains adapter artifacts, but no
+        documented accuracy results, comparison against the base model, or clinical validation.
+        It’s a learning project about model adaptation, not evidence that a model can diagnose
+        people.
+      </p>
+
+      <h2>What I’d improve next</h2>
+      <p>
+        I’d make the data split deterministic, deduplicate examples before creating the partitions,
+        and document one canonical base-model configuration. Then I’d compare the adapted model
+        with the unmodified model on a genuinely held-out set and record both quantitative results
+        and representative failures.
+      </p>
+      <p>
+        My Piper experiment taught me that finishing a long run doesn’t mean the voice sounds good.
+        This project points to a related lesson: creating an adapter doesn’t show that the model
+        learned what I intended. The useful next step is not just more training—it’s better
+        evidence.
+      </p>
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .article-page {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+    padding-block: 3.5rem 6rem;
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article-back:hover {
+    color: var(--color-accent);
+  }
+
+  .article-header {
+    max-width: 48rem;
+    margin: 3.5rem 0;
+  }
+
+  .section-kicker {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .article-header h1 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.6rem, 6.8vw, 5.2rem);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+
+  .article-intro {
+    max-width: 43rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .article-body {
+    max-width: 43rem;
+    margin-inline: auto;
+    font-size: 1.05rem;
+  }
+
+  .article-body p {
+    margin: 0 0 1.4rem;
+  }
+
+  .article-body h2 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+  }
+
+  .article-body a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .article-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .article-page {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .article-header {
+      margin-block: 2.5rem;
+    }
+  }
+</style>
