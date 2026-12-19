@@ -1,0 +1,158 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Whistleprint Lineup Builder | Paweł"
+  description="A browser-based football lineup builder for arranging a starting XI and downloading a shareable graphic."
+>
+  <article class="article-page" aria-labelledby="article-title">
+    <a class="article-back" href="/#projects">
+      <span aria-hidden="true">←</span> All projects
+    </a>
+
+    <header class="article-header">
+      <p class="section-kicker">Project story</p>
+      <h1 id="article-title">A football lineup you can make and share</h1>
+      <p class="article-intro">
+        Whistleprint Lineup Builder is a small web app for putting together a starting XI, shaping
+        it on the pitch, and downloading a graphic to share.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <p>
+        The app starts with an empty 4-3-3 pitch. Add players by name, optionally give them shirt
+        numbers or a flag or club badge, then move them into position. The editor supports six
+        formations, drag-and-drop movement, player swaps, and undo when changing formation.
+      </p>
+
+      <h2>Designed around a quick lineup</h2>
+      <p>
+        The pitch is the main workspace, with player details available when a position is selected.
+        On a phone, the editor moves into a bottom sheet; on a larger screen, it sits beside the
+        pitch. You can adjust positions without changing the preset, or reset them when you want to
+        start over.
+      </p>
+      <p>
+        Your draft is saved in this browser so it can be restored on a return visit. There are no
+        accounts or server-side squad records: the lineup stays in local browser storage, tied to
+        the current browser and site.
+      </p>
+
+      <h2>A graphic, not another form</h2>
+      <p>
+        When the lineup is ready, download a 1080 × 1350 PNG. The export uses the same pitch layout,
+        keeps the chosen formation and player details, and leaves out the editing controls. It is
+        intended as a shareable image; it does not replace the saved draft.
+      </p>
+
+      <h2>Built as a focused web app</h2>
+      <p>
+        Whistleprint Lineup is built with React, TypeScript, and Vite. The pitch is drawn as SVG,
+        while lineup rules such as formation changes, slot assignments, and position checks live in
+        a separate model. This keeps the core editing behavior distinct from the browser UI and
+        makes the app usable without a football data service.
+      </p>
+      <p>
+        Try the
+        <a href="https://lineup.whistleprint.dev/" target="_blank" rel="noreferrer">live app</a>
+        or explore the
+        <a
+          href="https://github.com/ReccaFlames/whistleprint-lineup"
+          target="_blank"
+          rel="noreferrer"
+        >source code</a>.
+      </p>
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .article-page {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+    padding-block: 3.5rem 6rem;
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article-back:hover {
+    color: var(--color-accent);
+  }
+
+  .article-header {
+    max-width: 48rem;
+    margin: 3.5rem 0;
+  }
+
+  .section-kicker {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .article-header h1 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.6rem, 6.8vw, 5.2rem);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+
+  .article-intro {
+    max-width: 43rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .article-body {
+    max-width: 43rem;
+    margin-inline: auto;
+    font-size: 1.05rem;
+  }
+
+  .article-body p {
+    margin: 0 0 1.4rem;
+  }
+
+  .article-body h2 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+  }
+
+  .article-body a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .article-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .article-page {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .article-header {
+      margin-block: 2.5rem;
+    }
+  }
+</style>

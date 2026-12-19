@@ -26,36 +26,64 @@ import SiteLayout from "../layouts/SiteLayout.astro";
       <p class="section-kicker">Selected work</p>
       <h2 id="projects-title">Projects</h2>
       <p>
-        A small selection of work, starting with a football data API. Each project focuses on what
-        works and evidence you can inspect.
+        A small selection of projects, from football data services to tools for sketching a team and
+        sharing it.
       </p>
     </div>
-    <article class="project-card">
-      <div class="project-meta">
-        <span class="project-category">Football data · API</span>
-        <span class="project-status">Working prototype</span>
-      </div>
-      <h3>Football Results API</h3>
-      <p>
-        A FastAPI and PostgreSQL service for importing and serving football fixtures and results
-        through a documented API. It currently supplies data to a separate workflow.
-      </p>
-      <div class="project-links">
-        <a
-          href="https://github.com/ReccaFlames/football-results-api"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Source code <span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://football.whistleprint.dev/" target="_blank" rel="noreferrer">
-          Live project <span aria-hidden="true">↗</span>
-        </a>
-        <a href="https://football.whistleprint.dev/docs" target="_blank" rel="noreferrer">
-          API docs <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </article>
+    <div class="project-list">
+      <article class="project-card">
+        <div class="project-meta">
+          <span class="project-category">Football data · API</span>
+          <span class="project-status">Working prototype</span>
+        </div>
+        <h3>Football Results API</h3>
+        <p>
+          A FastAPI and PostgreSQL service for importing and serving football fixtures and results
+          through a documented API. It currently supplies data to a separate workflow.
+        </p>
+        <div class="project-links">
+          <a
+            href="https://github.com/ReccaFlames/football-results-api"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Source code <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://football.whistleprint.dev/" target="_blank" rel="noreferrer">
+            Live project <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://football.whistleprint.dev/docs" target="_blank" rel="noreferrer">
+            API docs <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-meta">
+          <span class="project-category">Football · Lineup builder</span>
+          <span class="project-status">Live prototype</span>
+        </div>
+        <h3>Whistleprint Lineup Builder</h3>
+        <p>
+          A browser-based way to build a football starting XI, arrange players across six
+          formations, and download a graphic to share.
+        </p>
+        <div class="project-links">
+          <a href="/projects/whistleprint-lineup">
+            Project story <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://lineup.whistleprint.dev/" target="_blank" rel="noreferrer">
+            Live project <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://github.com/ReccaFlames/whistleprint-lineup"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Source code <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="content-section writing-section" id="writing" aria-labelledby="writing-title">
@@ -232,6 +260,12 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
   .section-heading {
     max-width: 34rem;
+  }
+
+  .project-list {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
   }
 
   .section-heading h2 {
