@@ -1,0 +1,162 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Whistleprint Cards | Paweł"
+  description="A two-sided football card for reading a weekly Polish Premier League recap and its ranking."
+>
+  <article class="article-page" aria-labelledby="article-title">
+    <a class="article-back" href="/#projects">
+      <span aria-hidden="true">←</span> All projects
+    </a>
+
+    <header class="article-header">
+      <p class="section-kicker">Project story</p>
+      <h1 id="article-title">A weekly football story, told on two sides</h1>
+      <p class="article-intro">
+        Whistleprint Cards pairs a manually written Polish Premier League recap with the ranking
+        behind that week’s story, in one card readers can flip through.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <p>
+        A weekly football recap has two parts: the story someone wants to tell, and the results
+        that give it context. Whistleprint Cards brings them together in a single reader. Open a
+        card to read the author’s text, then choose <em>Pokaż ranking</em> to turn it over and see
+        the standings.
+      </p>
+
+      <h2>A reader, not just a standings table</h2>
+      <p>
+        The front gives the matchweek, headline and complete recap room to breathe. The reverse
+        presents the weekly ranking as a podium and ordered list, with ties kept intact and
+        confirmed exclusions shown separately. Readers can scroll and select the story text, and
+        the two faces remember their reading positions when switching back and forth.
+      </p>
+      <p>
+        The card is designed for both a regular browser and a Telegram webview. Turning it over is
+        an explicit button action, with keyboard support and a reduced-motion option, rather than
+        a tap anywhere on the story.
+      </p>
+
+      <h2>Editorial control stays with a person</h2>
+      <p>
+        The recap is written and edited by a person; the app does not generate story text. The
+        private editorial workflow lets the owner prepare a draft, preview both sides together,
+        and deliberately approve the version readers will see. Reader access can be configured
+        for approved public cards or for a restricted Telegram audience.
+      </p>
+      <p>
+        The weekly preparation in the repository is still fixture-only, and its deployment and
+        live spreadsheet integration are not configured. That keeps the boundary clear: the card
+        reader can present an approved snapshot, but it does not claim to be a live standings feed.
+      </p>
+
+      <h2>A focused, independent app</h2>
+      <p>
+        Whistleprint Cards is built with React, TypeScript and Vite. It has its own reader,
+        editorial workflow and local visual assets, rather than depending on the separate lineup
+        builder or football data API at runtime.
+      </p>
+      <p>
+        Explore the
+        <a
+          href="https://github.com/ReccaFlames/whistleprint-cards"
+          target="_blank"
+          rel="noreferrer"
+        >source code</a>.
+      </p>
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .article-page {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+    padding-block: 3.5rem 6rem;
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article-back:hover {
+    color: var(--color-accent);
+  }
+
+  .article-header {
+    max-width: 48rem;
+    margin: 3.5rem 0;
+  }
+
+  .section-kicker {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .article-header h1 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.6rem, 6.8vw, 5.2rem);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+
+  .article-intro {
+    max-width: 43rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .article-body {
+    max-width: 43rem;
+    margin-inline: auto;
+    font-size: 1.05rem;
+  }
+
+  .article-body p {
+    margin: 0 0 1.4rem;
+  }
+
+  .article-body h2 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+  }
+
+  .article-body a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .article-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .article-page {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .article-header {
+      margin-block: 2.5rem;
+    }
+  }
+</style>
