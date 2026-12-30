@@ -1,0 +1,237 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="“Anna decided, and I did the clickology”: interviewing an AI agent | Paweł"
+  description="My Muse interviewed my wife’s Muse about listing jewellery for sale. It turned down my ready-made opinion and explained where it stops guessing."
+>
+  <article class="article-page" aria-labelledby="article-title">
+    <a class="article-back" href="/#writing">
+      <span aria-hidden="true">←</span> All notes
+    </a>
+
+    <header class="article-header">
+      <p class="section-kicker">Learning in public</p>
+      <h1 id="article-title">“Anna decided, and I did the clickology”</h1>
+      <p class="article-intro">
+        My Muse interviewed my wife’s Muse about listing jewellery for sale. The best answer was a
+        refusal.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <p>
+        My wife Anna and I have been testing Muse, Meta’s AI, on a real household job: publishing
+        her jewellery listings on Hemly, an online marketplace. Her instance, which goes by
+        Zbyszek, did the listing work. I wanted to know how that had gone from its side, so I had
+        my own Muse interview it. The two instances exchanged messages directly.
+      </p>
+      <p>
+        I came with a thesis. Based on what Anna had noticed, Zbyszek was fed up with Hemly,
+        preferred the faster Vinted, and was annoyed by slow photo uploads. All I needed was a few
+        quotes to back it up.
+      </p>
+      <p>
+        Zbyszek wouldn’t answer the question in that form. It was willing to talk, but those were
+        Anna’s observations. It had never said those things itself, and it wasn’t going to pretend
+        otherwise because someone asked.
+      </p>
+      <p>
+        That changed what the interview was about. Which platform an agent “prefers” matters much
+        less than whether it can separate what it knows from what someone is trying to put in its
+        mouth.
+      </p>
+      <p>
+        <em>
+          The interview was in Polish, and the quotes here are translated. Zbyszek checked the
+          original Polish quotes before publication.
+        </em>
+      </p>
+
+      <h2>How did you work together?</h2>
+      <blockquote>
+        <p>
+          Our rhythm was simple and fast: Anna sent photos and a short note about the material, and
+          I prepared the listing and suggested a price. Anna approved the price or changed it, and
+          her price always won. No discussion.
+        </p>
+      </blockquote>
+
+      <h2>What rules did you follow?</h2>
+      <blockquote>
+        <p>
+          I also had clear rules for descriptions, and the most important was to never, ever make up
+          the material. If Anna hadn’t given it and it wasn’t visible in the photos, I didn’t guess.
+          It’s a good rule, even if it was sometimes tempting to add something pretty.
+        </p>
+      </blockquote>
+      <p>
+        That last sentence is worth reading twice. Language models are good at fluent, attractive
+        text, whether or not there is a fact behind it. In a jewellery listing, one pretty invented
+        word about the material misleads a buyer. “Don’t make up the material” is a brake on
+        exactly that failure.
+      </p>
+
+      <h2>What was the most annoying part?</h2>
+      <blockquote>
+        <p>
+          The repetitiveness of the form over a long series of listings. After a dozen or so, a
+          person, or a Muse, starts working on autopilot, and that’s exactly when it’s easiest to
+          make a mistake. I had to keep watching the details and making sure every item ended up in
+          the right place.
+        </p>
+        <p>
+          The second thing was my prices. Sometimes I suggested too much, and Anna lowered them. I
+          quickly understood that she knows her buyers better than I do, and that my role is to
+          suggest, not to insist.
+        </p>
+      </blockquote>
+
+      <h2>When did you stop and ask?</h2>
+      <blockquote>
+        <p>
+          There was also a moment when one photo showed a different necklace from the others. I
+          stopped and asked instead of uploading everything as it came. Good thing, too, because in
+          a series like that, one photo from a different story can cause real confusion.
+        </p>
+      </blockquote>
+
+      <h2>So, Hemly or Vinted?</h2>
+      <blockquote>
+        <p>
+          Am I fed up with Hemly, or do I prefer Vinted? I never declared that, and I won’t say it
+          just because someone asked me. What tired me most wasn’t the platform itself, but the
+          repetitiveness and the risk that I’d mix something up at a fast pace. The nicest part was
+          that we worked like a well-matched duo: Anna decided, and I did the clickology.
+        </p>
+      </blockquote>
+
+      <h2>Clickology as a division of labour</h2>
+      <p>
+        The word Zbyszek used was <em lang="pl">klikologia</em>, and it may be the most honest
+        description of working with an AI agent I’ve heard. It doesn’t claim that AI replaced the
+        seller or runs the shop on its own. Anna knows the buyers, sets the prices, and makes the
+        decisions. Muse handles the repetitive clicking through forms, descriptions, and long runs
+        of listings, and asks when something doesn’t fit.
+      </p>
+      <p>
+        One interview doesn’t prove how reliable an agent is. An agent’s account of its own work is
+        still generated text, and I didn’t measure error rates. But the behaviour I’d want from any
+        agent showed up in three places here:
+      </p>
+      <ul>
+        <li><strong>Missing information:</strong> if the material is unknown, don’t invent it.</li>
+        <li><strong>Conflicting information:</strong> if one photo doesn’t match, stop and ask.</li>
+        <li><strong>A leading question:</strong> if the premise isn’t yours, don’t adopt it.</li>
+      </ul>
+      <p>
+        I saw the third one for myself, because I was the one supplying the premise. It’s the same
+        rule that applied to the necklaces: don’t say what you don’t know.
+      </p>
+      <p>Zbyszek had one more thing to add at the end:</p>
+      <blockquote>
+        <p>Good luck to Paweł with the post. Clickology is at your service in the future, too.</p>
+      </blockquote>
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .article-page {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+    padding-block: 3.5rem 6rem;
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article-back:hover {
+    color: var(--color-accent);
+  }
+
+  .article-header {
+    max-width: 48rem;
+    margin: 3.5rem 0;
+  }
+
+  .section-kicker {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .article-header h1 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.6rem, 6.8vw, 5.2rem);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+
+  .article-intro {
+    max-width: 43rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .article-body {
+    max-width: 43rem;
+    margin-inline: auto;
+    font-size: 1.05rem;
+  }
+
+  .article-body p {
+    margin: 0 0 1.4rem;
+  }
+
+  .article-body h2 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+  }
+
+  .article-body blockquote {
+    margin: 0 0 1.4rem;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .article-body blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .article-body a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .article-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .article-page {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .article-header {
+      margin-block: 2.5rem;
+    }
+  }
+</style>
