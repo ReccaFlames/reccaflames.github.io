@@ -3,21 +3,100 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
 <SiteLayout
-  title="Paweł | Senior Java & Backend Engineer"
-  description="Paweł is a senior Java and backend engineer exploring practical uses of AI in software engineering."
+  title="Paweł Jóźwik | Senior Java & Backend Engineer"
+  description="Senior Java and backend engineer in Kraków with 9+ years of experience, from manufacturing systems to sales tools at Volvo."
 >
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <p class="eyebrow"><span class="eyebrow-rule"></span> Senior Java &amp; backend engineer</p>
-    <h1 id="hero-title">Reliable systems.<br />Thoughtful use of AI.</h1>
+    <p class="eyebrow"><span class="eyebrow-rule"></span> Paweł Jóźwik · Senior Java &amp; backend engineer</p>
+    <h1 id="hero-title">Java backends, built for production.</h1>
     <p class="hero-copy">
-      I build backend software with production, cloud, and testing in mind. I’m also exploring
-      practical ways to use AI in engineering—and sharing what I learn.
+      I’ve spent 9+ years building software, from manufacturing systems to sales tools at Volvo,
+      where I own the architecture and delivery of order processing features.
     </p>
     <div class="hero-actions">
-      <a class="button button-primary" href="#projects">
-        Explore projects <span aria-hidden="true">↘</span>
+      <a class="button button-primary" href="#contact">
+        Get in touch <span aria-hidden="true">↘</span>
       </a>
-      <a class="button button-secondary" href="#writing">Read the notes</a>
+      <a class="button button-secondary" href="#experience">See my experience</a>
+    </div>
+    <dl class="key-facts">
+      <div><dt>Based in</dt><dd>Kraków, Poland</dd></div>
+      <div><dt>Backend</dt><dd>Java 25, Spring Boot, Python</dd></div>
+      <div><dt>Cloud</dt><dd>Azure, GCP, AWS, Kubernetes</dd></div>
+    </dl>
+  </section>
+
+  <section class="content-section" id="experience" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <p class="section-kicker">Where I’ve worked</p>
+      <h2 id="experience-title">Experience</h2>
+      <p>Mostly Java services in the cloud, with React and Python where the work called for them.</p>
+    </div>
+    <div>
+    <ol class="job-list">
+      <li class="job">
+        <div class="job-heading">
+          <h3>Volvo</h3>
+          <p class="job-dates">Jun 2024 – Present</p>
+        </div>
+        <p class="job-role">Senior Software Engineer, Kraków</p>
+        <ul>
+          <li>Own the architecture and delivery of order processing features in Java and Spring on AWS and Azure.</li>
+          <li>Enabled sales agents to submit over 100 orders per batch, with an asynchronous backend built on Spring WebFlux.</li>
+          <li>Cut CI/CD test time from 30 minutes to 5 minutes per run.</li>
+          <li>Review code and mentor junior engineers, interns, and new team members.</li>
+        </ul>
+      </li>
+      <li class="job">
+        <div class="job-heading">
+          <h3>Signicat</h3>
+          <p class="job-dates">Sep 2022 – May 2024</p>
+        </div>
+        <p class="job-role">Software Engineer, Oslo</p>
+        <p>Developed and tested Java services on Google Cloud and managed the underlying infrastructure.</p>
+      </li>
+      <li class="job">
+        <div class="job-heading">
+          <h3>Zilch</h3>
+          <p class="job-dates">Feb 2022 – Aug 2022</p>
+        </div>
+        <p class="job-role">Software Engineer, Kraków</p>
+        <p>Implemented Java services on AWS and wrote unit and integration tests.</p>
+      </li>
+    </ol>
+    <details class="more-jobs">
+      <summary>
+        <span class="when-closed">Show 3 earlier roles</span>
+        <span class="when-open">Show fewer roles</span>
+        <span class="more-arrow" aria-hidden="true">↓</span>
+      </summary>
+      <ol class="job-list">
+      <li class="job">
+        <div class="job-heading">
+          <h3>Sabre</h3>
+          <p class="job-dates">Nov 2018 – Jan 2022</p>
+        </div>
+        <p class="job-role">Software Engineer, Kraków</p>
+        <p>Built React interfaces backed by Java REST APIs, with unit and functional tests.</p>
+      </li>
+      <li class="job">
+        <div class="job-heading">
+          <h3>Fluency</h3>
+          <p class="job-dates">Oct 2020 – Sep 2021</p>
+        </div>
+        <p class="job-role">Software Engineer (part-time), Kraków</p>
+        <p>Developed REST APIs on AWS.</p>
+      </li>
+      <li class="job">
+        <div class="job-heading">
+          <h3>ANT</h3>
+          <p class="job-dates">Jun 2017 – Nov 2018</p>
+        </div>
+        <p class="job-role">Tcl Developer, then Junior Java Developer, Kraków</p>
+        <p>Built a manufacturing execution system in Tcl and SQL, then extended a Java web application.</p>
+      </li>
+      </ol>
+    </details>
     </div>
   </section>
 
@@ -34,12 +113,12 @@ import SiteLayout from "../layouts/SiteLayout.astro";
       <article class="project-card">
         <div class="project-meta">
           <span class="project-category">Football data · API</span>
-          <span class="project-status">Working prototype</span>
+          <span class="project-status">Python · FastAPI · PostgreSQL</span>
         </div>
         <h3>Football Results API</h3>
         <p>
-          A FastAPI and PostgreSQL service for importing and serving football fixtures and results
-          through a documented API. It currently supplies data to a separate workflow.
+          Combines football fixtures and results from five providers in one documented REST API, with
+          backup sources for provider outages and PostgreSQL integration tests in CI.
         </p>
         <div class="project-links">
           <a
@@ -60,7 +139,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
       <article class="project-card">
         <div class="project-meta">
           <span class="project-category">Football · Lineup builder</span>
-          <span class="project-status">Live prototype</span>
+          <span class="project-status">React · TypeScript</span>
         </div>
         <h3>Whistleprint Lineup Builder</h3>
         <p>
@@ -86,7 +165,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
       <article class="project-card">
         <div class="project-meta">
           <span class="project-category">Football · Editorial cards</span>
-          <span class="project-status">Working prototype</span>
+          <span class="project-status">React · TypeScript</span>
         </div>
         <h3>Whistleprint Cards</h3>
         <p>
@@ -120,17 +199,17 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     </div>
     <div class="writing-list">
       <article class="writing-preview">
-        <p class="writing-label">Voice training</p>
+        <p class="writing-label">AI agents</p>
         <h3>
-          <a href="/writing/piper-voice-training">
-            Training a Piper voice on an M3 Pro
+          <a href="/writing/muse-interview">
+            “Anna decided, and I did the clickology”
           </a>
         </h3>
         <p>
-          What a long local training run taught me about data preparation, iteration, and speech
-          quality.
+          My Muse interviewed my wife’s Muse about listing jewellery for sale. The best answer was a
+          refusal.
         </p>
-        <a class="writing-link" href="/writing/piper-voice-training">
+        <a class="writing-link" href="/writing/muse-interview">
           Read the article <span aria-hidden="true">↗</span>
         </a>
       </article>
@@ -149,17 +228,17 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         </a>
       </article>
       <article class="writing-preview">
-        <p class="writing-label">AI agents</p>
+        <p class="writing-label">Voice training</p>
         <h3>
-          <a href="/writing/muse-interview">
-            “Anna decided, and I did the clickology”
+          <a href="/writing/piper-voice-training">
+            Training a Piper voice on an M3 Pro
           </a>
         </h3>
         <p>
-          My Muse interviewed my wife’s Muse about listing jewellery for sale. The best answer was a
-          refusal.
+          What a long local training run taught me about data preparation, iteration, and speech
+          quality.
         </p>
-        <a class="writing-link" href="/writing/muse-interview">
+        <a class="writing-link" href="/writing/piper-voice-training">
           Read the article <span aria-hidden="true">↗</span>
         </a>
       </article>
@@ -173,16 +252,53 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     </div>
     <div class="about-copy">
       <p>
-        My background is in Java and backend engineering, with experience across cloud, testing, and
-        production systems.
+        I’m interested in where AI can make engineering work more useful, while keeping quality,
+        security, and sound fundamentals in focus. Outside work, I build football tools under the
+        Whistleprint name.
       </p>
       <p>
-        I’m interested in where AI can make engineering work more useful, while keeping quality,
-        security, and sound fundamentals in focus.
+        I hold a Master’s in Automatics and Metrology and a Bachelor’s in Automatics and Robotics
+        from AGH University of Science and Technology in Kraków.
       </p>
     </div>
   </section>
+
+  <section class="content-section" id="contact" aria-labelledby="contact-title">
+    <div class="section-heading">
+      <p class="section-kicker">Contact</p>
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Hiring, or want to talk about something here? Write to me directly.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:jozwikkpawel@gmail.com">jozwikkpawel@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/pawe%C5%82-j%C3%B3%C5%BAwik-7b9a66138/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ReccaFlames" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contact-form" action="mailto:jozwikkpawel@gmail.com" method="post" enctype="text/plain">
+      <label for="contact-email">Your email</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required />
+      <label for="contact-subject">Subject</label>
+      <input id="contact-subject" name="subject" type="text" required />
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" required></textarea>
+      <button class="button button-primary" type="submit">Continue in your email app</button>
+      <p class="form-note">This opens a ready-to-send draft in your email app.</p>
+    </form>
+  </section>
 </SiteLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent(String(data.get("subject")));
+    const body = encodeURIComponent(
+      `${data.get("message")}\n\nReply to: ${data.get("email")}`.replace(/\r?\n/g, "\r\n"),
+    );
+    window.location.href = `mailto:jozwikkpawel@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
 
 <style>
   .hero {
@@ -224,7 +340,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   }
 
   h1 {
-    max-width: 13ch;
+    max-width: 14ch;
     margin: 1.5rem 0 1.25rem;
     font-size: clamp(3rem, 8vw, 6.4rem);
     font-weight: 650;
@@ -288,6 +404,172 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     background: var(--color-card);
   }
 
+  .key-facts {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 3.5rem 0 0;
+  }
+
+  .key-facts dt,
+  .job-dates {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .key-facts dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .job-list,
+  .contact-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .job + .job {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .more-jobs {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .more-jobs summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .more-jobs summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .more-jobs summary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  .more-jobs[open] .when-closed,
+  .more-jobs:not([open]) .when-open {
+    display: none;
+  }
+
+  .more-arrow {
+    transition: transform 160ms ease;
+  }
+
+  .more-jobs[open] .more-arrow {
+    transform: rotate(180deg);
+  }
+
+  .more-jobs .job-list {
+    margin-top: 1.5rem;
+  }
+
+  .job-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .job h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  .job p {
+    margin-bottom: 0;
+  }
+
+  .job-role {
+    font-weight: 600;
+  }
+
+  .job > p:not(.job-role),
+  .job ul {
+    margin: 0.5rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.94rem;
+  }
+
+  .job ul {
+    padding-left: 1.1rem;
+  }
+
+  .job li + li {
+    margin-top: 0.35rem;
+  }
+
+  .contact-links {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .contact-links a {
+    color: var(--color-accent);
+    font-weight: 650;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .contact-form label {
+    font-size: 0.88rem;
+    font-weight: 650;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    margin-bottom: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 0.25rem;
+    background: var(--color-card);
+    color: var(--color-ink);
+    font: inherit;
+    resize: vertical;
+  }
+
+  .contact-form :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .contact-form .button {
+    justify-self: start;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .form-note {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
   .content-section {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(16rem, 1.1fr);
@@ -314,7 +596,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     line-height: 1.05;
   }
 
-  .section-heading > p:last-child,
+  .section-heading > p:not(.section-kicker),
   .about-copy p {
     margin-bottom: 0;
     color: var(--color-muted);
